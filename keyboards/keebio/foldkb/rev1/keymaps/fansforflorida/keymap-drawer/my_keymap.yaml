@@ -27,7 +27,7 @@ layers:
     - [ null, null, null, null, null, null, null, PgDn, null, "[", "]", "\\", null, null ]
     - [ null, null, null, null, null, {type: held}, Back Space, null, null, null, null ]
 combos:
-  - {p: [18, 19], k: "ESC", l: ["MAC"]}
   - {p: [35, 36], k: "DEL", l: ["MAC"]}
   - {p: [39, 40], k: "BSPC", l: ["MAC"]}
   - {p: [40, 41], k: "ENT", l: ["MAC"]}
+  - {p: [36, 39], k: "CAPS WORD", l: ["MAC"]}

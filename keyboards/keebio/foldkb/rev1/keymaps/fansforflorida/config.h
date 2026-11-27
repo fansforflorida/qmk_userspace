@@ -15,8 +15,6 @@
 
 #pragma once
 
-#define EE_HANDS
-
 #define CAPS_WORD_INVERT_ON_SHIFT
 
 #undef LOCKING_SUPPORT_ENABLE
