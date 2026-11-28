@@ -1,8 +1,10 @@
+<!-- markdownlint-disable-file MD033 -->
+
 # FoldKB
 
 The Keebio FoldKB is a split ortholinear keyboard that is compatible with a standard keycap set.
 
-![Keebio FoldKB](images/foldkb.webp)
+![Keebio FoldKB Rev2.1](images/foldkb.webp)
 
 ## Table of Contents
 
@@ -17,7 +19,6 @@ The Keebio FoldKB is a split ortholinear keyboard that is compatible with a stan
   - [Mouse Keys](#mouse-keys)
   - [OS Detection](#os-detection)
   - [RGB](#rgb)
-  - [Tap Dance](#tap-dance)
 - [Building Instructions](#building-instructions)
 - [Flashing Instructions](#flashing-instructions)
 
@@ -25,8 +26,8 @@ The Keebio FoldKB is a split ortholinear keyboard that is compatible with a stan
 
 The FoldKB has been produced in three PCB revisions:
 
-- The **Rev1** PCB was produced in two sub-revisions with different labels: the prototype was labeled **FoldKB Rev. 1.0**, and the production board was labeled **FoldKB Rev. 1.1**. The prototype supported two rotary encoders while the production board supported only one, though the official QMK firmware for `keebio/foldkb/rev1` lists only one. Otherwise, the features in the table apply to both.
-- The **Rev2.0** PCB had a notable labeling quirk: the left half was labeled **FoldKB Rev. 2**, but the right half was labeled **FoldKB Rev. 1.1**.
+- The **Rev1** PCB was produced in two sub-revisions with different labels: the prototype was labeled **FoldKB Rev. 1.0**, and the production board was labeled **FoldKB Rev. 1.1**. The prototype supported two rotary encoders while the production board supported only one. Otherwise, the features in the table apply to both.
+- The **Rev2.0** PCB had a labeling error: the left half was labeled **FoldKB Rev. 2**, but the right half was labeled **FoldKB Rev. 1.1**.
 - The **Rev2.1** PCB is labeled **FoldKB Rev. 2.1**.
 
 The table below summarizes the hardware changes for each revision.
@@ -39,7 +40,7 @@ The table below summarizes the hardware changes for each revision.
 | LED direction        | South-facing     | North-facing | North-facing |
 | Underglow            | Yes (RGB)        | No           | Yes (RGB)    |
 | ESD protection       | No               | Yes          | Yes          |
-| Backslash key width  | 1.5u             | 1u           | 1.5u         |
+| Backslash key width  | 1u or 1.5u       | 1u           | 1.5u         |
 | Switch compatibility | MX               | MX           | MX           |
 | Mounting             | Sandwich         | Sandwich     | Sandwich     |
 | Firmware             | QMK/VIA          | QMK/VIA      | QMK/VIA      |
@@ -48,15 +49,15 @@ The table below summarizes the hardware changes for each revision.
 
 My FoldKB layout is inspired by the [Datadesk SmartBoard UPC5000](https://www.reddit.com/r/MechanicalKeyboards/comments/cn4gc8/i_have_been_using_this_datadesk_smartboard/) and retains familiar key positions:
 
-- The `=` key is at top left next to 1.
-- The Control, Fn, Windows, and Alt keys on the left are in the same positions as the Datadesk SmartBoard.
-- The modifier key in the L column is the Windows key. I use this for Windows+L on Windows.
+- The <kbd>=</kbd> key is at top left next to the <kbd>1</kbd> key.
+- The <kbd>Ctrl</kbd>, <kbd>Fn</kbd>, <kbd>Windows</kbd>, and <kbd>Alt</kbd> keys on the left are in the same positions as the Datadesk SmartBoard.
+- The modifier key below L is the Windows key. I use this for <kbd>Windows</kbd>+<kbd>L</kbd> on Windows.
 
-The Caps Lock key is Command for macOS or Ctrl for Windows. This is very comfortable. Instead of reaching way down to the corner of the keyboard for Ctrl, just move your pinky over one column from A to Caps Lock. It also maintains muscle memory for physical key combinations. For example, "copy" is always CapsLock+C, regardless of whether you are using Mac or Windows.
+I never use Caps Lock, so I remapped the <kbd>Caps Lock</kbd> key to <kbd>⌘</kbd> on macOS or <kbd>Ctrl</kbd> on Windows/Linux. (If I really need Caps Lock, I can access it on layer 2.) This is very comfortable; instead of reaching way down to the corner of the keyboard for <kbd>Ctrl</kbd>, just move your pinky over one column from A to <kbd>Caps Lock</kbd>. It also maintains muscle memory for physical key combinations; for example, "copy" is always <kbd>Caps Lock</kbd>+<kbd>C</kbd>, regardless of the host operating system.
 
-I initially configured the bottom right keys with Mod-Tap (for example, hold right Shift for Shift but tap it for up arrow) but found I never used them as modifiers. I made them dedicated arrow keys instead.
+I initially configured the bottom right keys with Mod-Tap (for example, hold the right <kbd>Shift</kbd> key for <kbd>Shift</kbd> but tap it for <kbd>↑</kbd>) but found I never used them as modifiers, so I made them dedicated arrow keys instead. I also split the right <kbd>Shift</kbd> key into an <kbd>↑</kbd> key and a <kbd>Fn</kbd> key. This gives me a 1u <kbd>Fn</kbd> key on the right half and a 1.25u <kbd>Fn</kbd> key on the left half.
 
-The 2u Backspace key is split into backslash/pipe and Delete. The Backspace function moves to the position normally occupied by backslash/pipe.
+The 2u <kbd>Backspace</kbd> key is split into <kbd>\\|</kbd> and <kbd>Del</kbd>. <kbd>Backspace</kbd> moves to the position normally occupied by <kbd>\\|</kbd>.
 
 I have reviewed both the [original FoldKB](https://youtu.be/TcaBeJCXwDg) and the [FoldKB rev2.1](https://youtu.be/ZkBdGoLbNAw) on YouTube if you want to see the keyboard in action.
 
@@ -64,18 +65,27 @@ I have reviewed both the [original FoldKB](https://youtu.be/TcaBeJCXwDg) and the
 
 Here is a brief summary of my layers:
 
-| Layer | Purpose                          | Activation                   |
-| ----- | -------------------------------- | ---------------------------- |
-| 0     | macOS (Caps Lock = Command)      | Default layer                |
-| 1     | Windows/Linux (Caps Lock = Ctrl) | Press Fn + Windows to toggle |
-| 2     | Function/Numpad                  | Hold Fn key                  |
-| 3     | Navigation                       | Hold left space              |
+| Layer | Purpose                                                | Activation                                       |
+| ----- | ------------------------------------------------------ | ------------------------------------------------ |
+| 0     | macOS (<kbd>Caps Lock</kbd> = <kbd>⌘</kbd>)            | Base layer                                       |
+| 1     | Windows/Linux (<kbd>Caps Lock</kbd> = <kbd>Ctrl</kbd>) | Press <kbd>Fn</kbd>+<kbd>Windows</kbd> to toggle |
+| 2     | Function/Numpad                                        | Hold <kbd>Fn</kbd>                               |
+| 3     | Navigation                                             | Hold left spacebar                               |
 
-I split the right Shift key into an up arrow key and an Fn key. This gives me a 1u Fn key on the right half and a 1.25u Fn key on the left half.
+I almost always use my right thumb for spacebar, so the left spacebar is SpaceFN to layer 3. Tap it for space, but hold it to access layer 3 with arrows on IJKL, <kbd>PgUp</kbd> and <kbd>PgDn</kbd> on H and N, and <kbd>Home</kbd> and <kbd>End</kbd> on U and O.
 
-I almost always use my right thumb for spacebar, so the left spacebar is SpaceFN to layer 3.
+I like mnemonics, so I mapped several keys to make them easy to remember:
 
-![keymap](images/my_keymap.png)
+- On layer 2:
+  - The function keys are on the number row: <kbd>F1</kbd> is on the <kbd>1</kbd> key, <kbd>F2</kbd> is on the <kbd>2</kbd> key, and so on through <kbd>F12</kbd>.
+  - Log Out (<kbd>Shift</kbd>+<kbd>⌘</kbd>+<kbd>Q</kbd>) is on the <kbd>Q</kbd> key.
+  - Redo (<kbd>Shift</kbd>+<kbd>⌘</kbd>+<kbd>Z</kbd>) is on the <kbd>Z</kbd> key.
+- On layer 3:
+  - `\` is on the <kbd>/</kbd> key.
+  - `` ` `` is on the <kbd>'</kbd> key.
+  - `[` and `]` are on the <kbd>\<</kbd> and <kbd>></kbd> keys.
+
+![keymap-drawer diagram showing all layers](images/my_keymap.png)
 
 ## Features
 
@@ -83,58 +93,55 @@ This layout is compatible with VIA, allowing real-time keymap changes without re
 
 ### Caps Word
 
-I enabled [Caps Word](https://docs.qmk.fm/features/caps_word). Double tap left Shift to turn on Caps Word. While active, letters are capitalized and `-` becomes `_`. This makes it easier to type `PROGRAM_CONSTANTS`. I never use Caps Lock, but if I really need Caps Lock, I can access it on layer 2. I enabled `CAPS_WORD_INVERT_ON_SHIFT`, so holding Shift while Caps Word is active temporarily inverts the behavior, outputting lowercase letters.
+I enabled [Caps Word](https://docs.qmk.fm/features/caps_word). Press <kbd>F</kbd>+<kbd>J</kbd> together to toggle it. While active, letters are capitalized and `-` becomes `_`. This makes it easier to type `PROGRAM_CONSTANTS`. I enabled `CAPS_WORD_INVERT_ON_SHIFT`, so holding <kbd>Shift</kbd> while Caps Word is active temporarily inverts the behavior, outputting lowercase letters.
+
+The idea to use <kbd>F</kbd>+<kbd>J</kbd> to toggle Caps Word came from u/TheGoatzart, who uses home-row mods with Shift on F and J. Pressing both "Shifts" together to start Caps Word mirrors QMK's `BOTH_SHIFTS_TURNS_ON_CAPS_WORD` activation.
 
 ### Combos
 
 I have defined the following [combos](https://docs.qmk.fm/features/combo):
 
-| Keys  | Output    |
-| ----- | --------- |
-| J + K | Backspace |
-| D + F | Delete    |
-| K + L | Enter     |
+| Keys                      | Output           |
+| ------------------------- | ---------------- |
+| <kbd>J</kbd>+<kbd>K</kbd> | Backspace        |
+| <kbd>D</kbd>+<kbd>F</kbd> | Del              |
+| <kbd>K</kbd>+<kbd>L</kbd> | Enter            |
+| <kbd>F</kbd>+<kbd>J</kbd> | Toggle Caps Word |
 
 My choice of combos evolved from my keyboard journey.
 
-The X-Bows keyboard had an extra Backspace key in the middle of the keyboard between G and H. That was about the only thing I liked about that keyboard. Instead of having to reach way up to the corner to hit Backspace, I could hit it with my right index finger.
+The X-Bows keyboard had an extra Backspace key in the middle of the keyboard between G and H. That was about the only thing I liked about that keyboard. Instead of having to reach way up to the corner to hit <kbd>Backspace</kbd>, I could hit it with my right index finger.
 
-When I used a Lily58, I put Backspace on the extra key next to H and N. That way, I could still hit Backspace with my right index finger. I put Del on the extra key next to G and B, since it seemed symmetrical.
+When I used a Lily58, I put <kbd>Backspace</kbd> on the extra key next to H and N. That way, I could still hit <kbd>Backspace</kbd> with my right index finger. I put <kbd>Del</kbd> on the extra key next to G and B, since it seemed symmetrical.
 
-The combos J+K and D+F are the same idea. I can still hit Backspace with my right index finger.
+The combos <kbd>J</kbd>+<kbd>K</kbd> and <kbd>D</kbd>+<kbd>F</kbd> are the same idea. I can still hit <kbd>Backspace</kbd> with my right index finger.
 
-Notice that these keys are on the home row, so I do not need to move my hand to reach them. They are also not [common bigrams](https://blogs.sas.com/content/iml/2014/09/26/bigrams.html), which reduces misfires. L+K is the only exception. However, I would have to press them within 50ms of each other, so in practice typing words like "walk" or "milk" do not accidentally send Enter.
+These keys are on the home row, so I do not need to move my hand to reach them. They are also not [common bigrams](https://blogs.sas.com/content/iml/2014/09/26/bigrams.html), which reduces misfires. The only exception is the LK bigram (as in "walk" or "milk"). However, both keys must be pressed within 50ms of each other, so in practice typing those words does not accidentally send <kbd>Enter</kbd>.
 
 ### Encoder
 
-I configured the rotary encoder using [encoder map](https://docs.qmk.fm/features/encoders#encoder-map). On the default layers (macOS and Windows), the encoder controls volume. On the Function and Navigation layers, it adjusts RGB brightness instead. Pressing the encoder button mutes audio on the default layers, and cycles RGB modes on the Function and Navigation layers.
+I configured the rotary encoder using an [encoder map](https://docs.qmk.fm/features/encoders#encoder-map). The encoder controls volume on the macOS and Windows/Linux layers, and pressing the encoder button mutes audio. It adjusts RGB brightness on the Function and Navigation layers, and pressing the encoder button cycles RGB modes.
 
 ### Macros
 
-I added a [macro](https://docs.qmk.fm/feature_macros) on Fn+Home that types `cd ~` and presses Enter to change to the home directory in terminal/PowerShell.
+I added a [macro](https://docs.qmk.fm/feature_macros) on <kbd>Fn</kbd>+<kbd>Home</kbd> that types `cd ~` and presses <kbd>Enter</kbd> to change to the home directory in a terminal or PowerShell.
 
 ### Mouse Keys
 
-I enabled [mouse keys](https://docs.qmk.fm/features/mouse_keys) and made the ESDF keys on layer 3 navigation keys. E and D are mouse wheel up and down, and S and F are the Home and End keys. This way, I can hold spacebar with my left thumb and use E and D to scroll through a document.
+I enabled [mouse keys](https://docs.qmk.fm/features/mouse_keys) and made the ESDF keys on layer 3 navigation keys. E and D are mouse wheel up and down, and S and F are the <kbd>Home</kbd> and <kbd>End</kbd> keys. This way, I can hold the left spacebar with my thumb and use E and D to scroll through a document, or S and F to jump to the beginning or end.
 
 ### OS Detection
 
-I enabled [OS detection](https://docs.qmk.fm/features/os_detection) to automatically switch to the appropriate layer. During USB setup, the keyboard makes a best guess at the host OS based on OS specific behavior. If the OS is neither macOS nor iOS, the keyboard automatically activates the Windows/Linux layer (Layer 1); otherwise, it uses the default macOS layer (Layer 0).
+I enabled [OS detection](https://docs.qmk.fm/features/os_detection) to automatically switch to the appropriate layer. During USB setup, the keyboard makes a best guess at the host OS based on OS-specific behavior. If the OS is neither macOS nor iOS, the keyboard automatically activates the Windows/Linux layer (layer 1); otherwise, it uses the macOS layer (layer 0).
 
 ### RGB
 
-Personally, I prefer the look of underglow only. I think it gives the keyboard a cleaner look, especially with a translucent middle layer. I customized my firmware so that only the RGB underglow is on by default. I also customized the behavior of the `RM_TOGG` key code to cycle through four RGB modes:
+Personally, I prefer underglow only. I think it gives the keyboard a cleaner look, especially with a translucent middle layer. I customized my firmware so that only the RGB underglow is on by default. I also customized the behavior of the `RM_TOGG` keycode to cycle through four RGB modes:
 
 1. Underglow only
 2. Per-key RGB only
 3. All RGB off
 4. All RGB on
-
-### Tap Dance
-
-I implemented a custom [Tap Dance](https://docs.qmk.fm/features/tap_dance) behavior on the comma key so it does different things depending on how you press it: a single tap types a comma; a double tap turns on Caps Word; and holding Shift while double tapping types `<<` for guillemets or bitwise operations. Since my middle finger is stronger than my pinky, this combination is easier than double tapping Left Shift to turn on Caps Word.
-
-The idea was inspired by [this Reddit comment](https://www.reddit.com/r/ErgoMechKeyboards/comments/1n201er/comment/nb2tg1s/) from a user of the Hands Down Neu layout, where the comma sits on the home row. I use QWERTY, where the comma is on the bottom row under my middle finger.
 
 ## Building Instructions
 
