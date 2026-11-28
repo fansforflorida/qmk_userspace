@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2023-2025  John Hall
+ * Copyright (C) 2023-2026  John Hall
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -48,45 +48,12 @@ enum layer_names {
 // Shift-Command-Z: Reverse the undo command
 #define REDO LSG(KC_Z)
 
-#if defined(TAP_DANCE_ENABLE) && defined(CAPS_WORD_ENABLE)
-enum {
-    TD_COMMA_CAPS_WORD,
-};
-
-void dance_comma_caps_word(tap_dance_state_t *state, void *user_data) {
-    if (state->count == 1) {
-        // Single tap: send comma
-        tap_code(KC_COMM);
-    } else if (state->count == 2) {
-        if (get_mods() & MOD_MASK_SHIFT) {
-            // Shift held: guillemets or bit shift left (<<)
-            tap_code16(KC_LT);
-            tap_code16(KC_LT);
-        } else {
-            // Double tap: enable Caps Word
-            caps_word_on();
-        }
-    }
-}
-
-tap_dance_action_t tap_dance_actions[] = {
-    [TD_COMMA_CAPS_WORD] = ACTION_TAP_DANCE_FN(dance_comma_caps_word),
-};
-
-#define TD_COMM TD(TD_COMMA_CAPS_WORD)
-#else
-#   if defined(TAP_DANCE_ENABLE) || defined(CAPS_WORD_ENABLE)
-#   pragma message "CAPS_WORD_ENABLE = yes and TAP_DANCE_ENABLE = yes are both required for Comma/Caps Word"
-#   endif
-#define TD_COMM KC_COMM
-#endif
-
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_MAC] = LAYOUT_ortho_5x12(
         KC_EQL,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,
         KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_BSPC,
         KC_LGUI, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,
-        KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    TD_COMM, KC_DOT,  KC_SLSH, LT3_ENT,
+        KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, LT3_ENT,
         KC_LCTL, MO(3),   KC_LGUI, KC_LALT, SPC_FN2, SPC_FN2, KC_SPC,  KC_SPC,  KC_UP,   KC_LEFT, KC_DOWN, KC_RGHT
     ),
     [_WIN] = LAYOUT_ortho_5x12(
@@ -122,23 +89,20 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 #endif
 
 #ifdef COMBO_ENABLE
-enum combos {
-    COMBO_BSPC,
-    COMBO_DEL,
-    COMBO_ENT,
-    COMBO_ESC
-};
-
 const uint16_t PROGMEM combo_bspc[] = { KC_J, KC_K, COMBO_END };
 const uint16_t PROGMEM combo_del[] = { KC_D, KC_F, COMBO_END };
 const uint16_t PROGMEM combo_ent[] = { KC_K, KC_L, COMBO_END };
 const uint16_t PROGMEM combo_esc[] = { KC_EQL, KC_1, COMBO_END };
+const uint16_t PROGMEM combo_capsword[] = { KC_F, KC_J, COMBO_END };
 
 combo_t key_combos[] = {
-    [COMBO_BSPC] = COMBO(combo_bspc, KC_BSPC),
-    [COMBO_DEL] = COMBO(combo_del, KC_DEL),
-    [COMBO_ENT] = COMBO(combo_ent, KC_ENT),
-    [COMBO_ESC] = COMBO(combo_esc, KC_ESC),
+    COMBO(combo_bspc, KC_BSPC),
+    COMBO(combo_del, KC_DEL),
+    COMBO(combo_ent, KC_ENT),
+    COMBO(combo_esc, KC_ESC),
+#ifdef CAPS_WORD_ENABLE
+    COMBO(combo_capsword, QK_CAPS_WORD_TOGGLE),
+#endif
 };
 #endif
 
