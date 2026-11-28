@@ -1,6 +1,10 @@
+draw_config:
+  glyph_tap_size: 24
+
 layout:
   qmk_keyboard: keebio/foldkb/rev1
   layout_name: LAYOUT
+
 layers:
   MAC:
     - [ Mute, Esc, "=", 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, "-", "\\", Del ]
@@ -26,6 +30,7 @@ layers:
     - [ null, null, null, Home, Mouse Wheel Dn, End, null, PgUp, $$mdi:arrow-left-thick$$, $$mdi:arrow-down-thick$$, $$mdi:arrow-right-thick$$, null, "`", null ]
     - [ null, null, null, null, null, null, null, PgDn, null, "[", "]", "\\", null, null ]
     - [ null, null, null, null, null, {type: held}, Back Space, null, null, null, null ]
+
 combos:
   - {p: [35, 36], k: "DEL", l: ["MAC"]}
   - {p: [39, 40], k: "BSPC", l: ["MAC"]}

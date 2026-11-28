@@ -97,11 +97,11 @@ const uint16_t PROGMEM combo_ent[] = { KC_K, KC_L, COMBO_END };
 const uint16_t PROGMEM combo_capsword[] = { KC_F, KC_J, COMBO_END };
 
 combo_t key_combos[] = {
-  COMBO(combo_bspc, KC_BSPC),
-  COMBO(combo_del, KC_DEL),
-  COMBO(combo_ent, KC_ENT),
+    COMBO(combo_bspc, KC_BSPC),
+    COMBO(combo_del, KC_DEL),
+    COMBO(combo_ent, KC_ENT),
 #ifdef CAPS_WORD_ENABLE
-  COMBO(combo_capsword, QK_CAPS_WORD_TOGGLE),
+    COMBO(combo_capsword, QK_CAPS_WORD_TOGGLE),
 #endif
 };
 #endif
