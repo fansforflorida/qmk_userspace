@@ -1,4 +1,3 @@
-DEBOUNCE_TYPE = sym_eager_pk
 ENCODER_MAP_ENABLE = yes
 LTO_ENABLE = yes
 VIA_ENABLE = yes
