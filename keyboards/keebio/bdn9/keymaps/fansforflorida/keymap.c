@@ -1,27 +1,13 @@
-/* Copyright 2024-2026  John Hall
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 2 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
+// Copyright 2024-2026 John Hall
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include QMK_KEYBOARD_H
-
-// #define UNDERGLOW_ENABLE
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [0] = LAYOUT(
         KC_0,    TO(1),   KC_0,
         KC_0,    KC_0,    KC_0,
-        KC_0,    KC_0,    KC_0
+        KC_0,    KC_0,    RM_FLGN
     ),
     [1] = LAYOUT(
         KC_1,    TO(2),   KC_1,
@@ -52,7 +38,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 #ifdef ENCODER_MAP_ENABLE
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
-    [0] = { ENCODER_CCW_CW(XXXXXXX, XXXXXXX), ENCODER_CCW_CW(RM_VALD, RM_VALU),  ENCODER_CCW_CW(XXXXXXX, XXXXXXX) },
+    [0] = { ENCODER_CCW_CW(XXXXXXX, XXXXXXX), ENCODER_CCW_CW(RM_VALD, RM_VALU), ENCODER_CCW_CW(XXXXXXX, XXXXXXX) },
     [1] = { ENCODER_CCW_CW(XXXXXXX, XXXXXXX), ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(XXXXXXX, XXXXXXX) },
     [2] = { ENCODER_CCW_CW(XXXXXXX, XXXXXXX), ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(XXXXXXX, XXXXXXX) },
     [3] = { ENCODER_CCW_CW(XXXXXXX, XXXXXXX), ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(XXXXXXX, XXXXXXX) },
@@ -62,7 +48,7 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 #endif
 
 #ifdef RGB_MATRIX_ENABLE
-HSV layer_hsv[] = {
+static const hsv_t layer_hsv[] = {
     {HSV_BLUE},
     {HSV_GREEN},
     {HSV_CYAN},
@@ -70,25 +56,20 @@ HSV layer_hsv[] = {
     {HSV_PURPLE},
     {HSV_YELLOW},
 };
+_Static_assert(ARRAY_SIZE(layer_hsv) == DYNAMIC_KEYMAP_LAYER_COUNT, "Each layer needs a color");
 
-hsv_t get_layer_hsv(uint8_t layer) {
+static void set_layer_color(uint8_t layer) {
     hsv_t hsv = layer_hsv[layer];
-    hsv.v = rgb_matrix_get_val(); // use current brightness
-    return hsv;
+    rgb_matrix_sethsv_noeeprom(hsv.h, hsv.s, rgb_matrix_get_val()); // use current brightness
 }
 
 void keyboard_post_init_user(void) {
-#ifndef UNDERGLOW_ENABLE
-    rgb_matrix_set_flags_noeeprom(LED_FLAG_ALL & ~LED_FLAG_UNDERGLOW);
-#endif
-    hsv_t hsv = get_layer_hsv(get_highest_layer(default_layer_state));
     rgb_matrix_mode_noeeprom(RGB_MATRIX_SOLID_COLOR);
-    rgb_matrix_sethsv_noeeprom(hsv.h, hsv.s, hsv.v);
+    set_layer_color(get_highest_layer(default_layer_state));
 }
 
 layer_state_t layer_state_set_user(layer_state_t state) {
-    hsv_t hsv = get_layer_hsv(get_highest_layer(state));
-    rgb_matrix_sethsv_noeeprom(hsv.h, hsv.s, hsv.v);
+    set_layer_color(get_highest_layer(state));
     return state;
 }
 #endif
