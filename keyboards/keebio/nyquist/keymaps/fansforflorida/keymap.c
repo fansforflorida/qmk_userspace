@@ -1,19 +1,5 @@
-/*
- * Copyright (C) 2023-2026  John Hall
- * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 2 of the License, or
- * (at your option) any later version.
- * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- * 
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
+// Copyright 2023-2026 John Hall
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 #include QMK_KEYBOARD_H
 
@@ -23,15 +9,6 @@ enum layer_names {
     _NAV,
     _FN
 };
-
-// One shot modifier Shift
-#define OSM_SFT OSM(MOD_LSFT)
-
-// Ctrl if held, Esc if tapped
-#define MT_LCTL MT(MOD_LCTL,KC_ESC)
-
-// Command if held, Esc if tapped
-#define MT_LCMD MT(MOD_LGUI,KC_ESC)
 
 // MO(2) if held, Space if tapped
 #define SPC_FN2 LT(_NAV,KC_SPC)
@@ -75,7 +52,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, LOGOFF,  _______, _______, _______, _______, KC_7,    KC_8,    KC_9,    _______, _______, _______,
         KC_CAPS, KC_VOLD, KC_VOLU, KC_MUTE, _______, _______, KC_4,    KC_5,    KC_6,    _______, _______, _______,
         _______, REDO,    _______, _______, _______, _______, KC_1,    KC_2,    KC_3,    _______, _______, _______,
-        _______, _______, TG(1),   _______, _______, _______, KC_0,    KC_0,    KC_DOT,  _______, _______, _______
+        _______, _______, TG(1),   _______, _______, _______, KC_0,    KC_0,    KC_DOT,  _______, _______, RM_FLGN
     ),
 };
 
@@ -106,16 +83,12 @@ combo_t key_combos[] = {
 };
 #endif
 
-#ifdef RGB_MATRIX_ENABLE
-void keyboard_post_init_user(void) {
-    rgb_matrix_set_flags_noeeprom(LED_FLAG_UNDERGLOW);
-}
-#endif
-
 #ifdef OS_DETECTION_ENABLE
 bool process_detected_host_os_user(os_variant_t detected_os) {
-    if (detected_os != OS_MACOS && detected_os != OS_IOS) {
+    if (detected_os == OS_WINDOWS || detected_os == OS_LINUX) {
         layer_on(_WIN);
+    } else {
+        layer_off(_WIN);
     }
     return false;
 }

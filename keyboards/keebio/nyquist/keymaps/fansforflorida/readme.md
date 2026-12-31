@@ -12,7 +12,9 @@ My Nyquist keymap is based on my FoldKB keymap:
 - The <kbd>-</kbd> key is at the top right next to the <kbd>0</kbd> key.
 - <kbd>Backspace</kbd> is next to the <kbd>P</kbd> key.
 - The key next to the <kbd>A</kbd> key is <kbd>⌘</kbd> for macOS and <kbd>Ctrl</kbd> for Windows/Linux.
-- The <kbd>Ctrl</kbd>, <kbd>Fn</kbd>, <kbd>Windows</kbd>, and <kbd>Alt</kbd> keys are in the lower left in the same order and position as my FoldKB. I use my left hand for modifiers, so I put those keys on the left half.
+- The <kbd>Ctrl</kbd>, <kbd>Fn</kbd>, <kbd>Windows</kbd>, and <kbd>Alt</kbd> keys are in the lower left in the same order and position as my FoldKB.
+
+I use my left hand for modifiers, so I put those keys on the left half.
 
 Dedicated arrow keys are at the bottom right of the keyboard. Instead of the typical vim arrangement of left, down, up, right, I arranged my arrow keys like this: up, left, down, right. The left, down, and right arrow keys are in the same order as an inverted T arrow cluster; only up is in a different position.
 
@@ -49,7 +51,7 @@ H J K
 N M <
 ```
 
-The 2u spacebar is <kbd>0</kbd>, and the up arrow key is <kbd>.</kbd>. It is not a full numpad, but it is very handy for entering 2FA codes for login or numbers in a spreadsheet without reaching for an external numpad. It uses number row keys to avoid Num Lock issues in Windows.
+The right 2u spacebar is <kbd>0</kbd>, and the up arrow key is <kbd>.</kbd>. It is not a full numpad, but it is very handy for entering 2FA codes for login or numbers in a spreadsheet without reaching for an external numpad. It uses number row keys to avoid Num Lock issues in Windows.
 
 ![keymap-drawer diagram showing all layers](images/my_keymap.png)
 
@@ -91,11 +93,11 @@ I enabled [mouse keys](https://docs.qmk.fm/features/mouse_keys) and made the ESD
 
 ### OS Detection
 
-I enabled [OS detection](https://docs.qmk.fm/features/os_detection) to automatically switch to the appropriate layer. During USB setup, the keyboard makes a best guess at the host OS based on OS-specific behavior. If the OS is neither macOS nor iOS, the keyboard automatically activates the Windows/Linux layer (layer 1); otherwise, it uses the macOS layer (layer 0).
+I enabled [OS detection](https://docs.qmk.fm/features/os_detection) to automatically switch to the appropriate layer. During USB setup, the keyboard makes a best guess at the host OS based on OS-specific behavior. If the OS is Windows or Linux, the keyboard automatically activates the Windows/Linux layer (layer 1); otherwise, it uses the macOS layer (layer 0).
 
 ### RGB Matrix Lighting
 
-I prefer a clean aesthetic with minimal light effects, so I disabled RGB backlighting. However, I kept RGB underglow enabled because my Nyquist case has a frosted stripe in the mid-layer that creates a subtle ambient glow.
+I prefer a clean aesthetic with minimal light effects, so RGB backlighting is disabled by default. However, I kept RGB underglow enabled because my Nyquist case has a frosted stripe in the mid-layer that creates a subtle ambient glow.
 
 ## Building Instructions
 
@@ -112,6 +114,8 @@ Compile the firmware like this:
 qmk compile -kb keebio/nyquist/rev5 -km fansforflorida
 ```
 
+Replace `rev5` with `rev4` for Rev4 boards.
+
 ## Flashing Instructions
 
 Flash the firmware like this:
@@ -120,4 +124,6 @@ Flash the firmware like this:
 qmk flash -kb keebio/nyquist/rev5 -km fansforflorida
 ```
 
-You will need to flash both sides separately.
+Replace `rev5` with `rev4` for Rev4 boards.
+
+Double-tap the reset button to enter the bootloader. You will need to flash both sides separately.
