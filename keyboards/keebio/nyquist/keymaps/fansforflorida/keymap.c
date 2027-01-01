@@ -11,13 +11,13 @@ enum layer_names {
 };
 
 // MO(2) if held, Space if tapped
-#define SPC_FN2 LT(_NAV,KC_SPC)
+#define SPC_FN2 LT(_NAV, KC_SPC)
 
 // MO(3) if held, Application (Windows Context Menu key) if tapped
 #define LT3_APP LT(_FN, KC_APP)
 
 // MO(3) if held, Enter if tapped
-#define LT3_ENT LT(_FN,KC_ENT)
+#define LT3_ENT LT(_FN, KC_ENT)
 
 // Shift-Command-Q: Log out of your macOS user account (you will be asked to confirm)
 #define LOGOFF LSG(KC_Q)

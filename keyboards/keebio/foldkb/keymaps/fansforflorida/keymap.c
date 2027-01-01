@@ -10,7 +10,7 @@
 #define REDO LSG(KC_Z)
 
 // MO(3) if held, Space if tapped
-#define SPC_FN3 LT(3,KC_SPC)
+#define SPC_FN3 LT(3, KC_SPC)
 
 #ifdef RGB_MATRIX_ENABLE
 #    define RGB_FLG RM_FLGN
