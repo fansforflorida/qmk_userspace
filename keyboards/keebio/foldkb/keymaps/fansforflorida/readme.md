@@ -11,14 +11,14 @@ The Keebio FoldKB is a split ortholinear keyboard that is compatible with a stan
 - [PCB Revisions](#pcb-revisions)
 - [Keymap Overview](#keymap-overview)
 - [Layers](#layers)
-- [Features](#features)
-  - [Caps Word](#caps-word)
-  - [Combos](#combos)
-  - [Encoder](#encoder)
-  - [Macros](#macros)
-  - [Mouse Keys](#mouse-keys)
-  - [OS Detection](#os-detection)
-  - [RGB](#rgb)
+- [Caps Word](#caps-word)
+- [Combos](#combos)
+- [Encoder](#encoder)
+- [Macros](#macros)
+- [Mouse Keys](#mouse-keys)
+- [OS Detection](#os-detection)
+- [RGB](#rgb)
+  - [Rev2 RGB Underglow Hardware Modification](#rev2-rgb-underglow-hardware-modification)
 - [Building Instructions](#building-instructions)
 - [Flashing Instructions](#flashing-instructions)
 
@@ -27,12 +27,12 @@ The Keebio FoldKB is a split ortholinear keyboard that is compatible with a stan
 The FoldKB has been produced in three PCB revisions:
 
 - The **Rev1** PCB was produced in two sub-revisions with different labels: the prototype was labeled **FoldKB Rev. 1.0**, and the production board was labeled **FoldKB Rev. 1.1**. The prototype supported two rotary encoders while the production board supported only one. Otherwise, the features in the table apply to both.
-- The **Rev2.0** PCB had a labeling error: the left half was labeled **FoldKB Rev. 2**, but the right half was labeled **FoldKB Rev. 1.1**.
+- The **Rev2** PCB had a labeling error: the left half was labeled **FoldKB Rev. 2**, but the right half was labeled **FoldKB Rev. 1.1**.
 - The **Rev2.1** PCB is labeled **FoldKB Rev. 2.1**.
 
 The table below summarizes the hardware changes for each revision.
 
-| Feature              | Rev1             | Rev2.0       | Rev2.1       |
+| Feature              | Rev1             | Rev2         | Rev2.1       |
 | -------------------- | ---------------- | ------------ | ------------ |
 | Microcontroller      | ATmega32u4       | STM32G431    | STM32G431    |
 | Hot swap             | No               | Yes          | Yes          |
@@ -59,7 +59,7 @@ I initially configured the bottom right keys with Mod-Tap (for example, hold the
 
 The 2u <kbd>Backspace</kbd> key is split into <kbd>\\|</kbd> and <kbd>Del</kbd>. <kbd>Backspace</kbd> moves to the position normally occupied by <kbd>\\|</kbd>.
 
-I have reviewed both the [original FoldKB](https://youtu.be/TcaBeJCXwDg) and the [FoldKB rev2.1](https://youtu.be/ZkBdGoLbNAw) on YouTube if you want to see the keyboard in action.
+I have reviewed both the [original FoldKB](https://youtu.be/TcaBeJCXwDg) and the [FoldKB Rev2.1](https://youtu.be/ZkBdGoLbNAw) on YouTube if you want to see the keyboard in action.
 
 ## Layers
 
@@ -114,13 +114,13 @@ The X-Bows keyboard had an extra Backspace key in the middle of the keyboard bet
 
 When I used a Lily58, I put <kbd>Backspace</kbd> on the extra key next to H and N. That way, I could still hit <kbd>Backspace</kbd> with my right index finger. I put <kbd>Del</kbd> on the extra key next to G and B, since it seemed symmetrical.
 
-The combos <kbd>J</kbd>+<kbd>K</kbd> and <kbd>D</kbd>+<kbd>F</kbd> are the same idea. I can still hit <kbd>Backspace</kbd> with my right index finger.
+The combos <kbd>J</kbd>+<kbd>K</kbd> and <kbd>D</kbd>+<kbd>F</kbd> are the same idea: I can use my right index and middle fingers for <kbd>Backspace</kbd> and my left index and middle fingers for <kbd>Del</kbd>.
 
 These keys are on the home row, so I do not need to move my hand to reach them. They are also not [common bigrams](https://blogs.sas.com/content/iml/2014/09/26/bigrams.html), which reduces misfires. The only exception is the LK bigram (as in "walk" or "milk"). However, both keys must be pressed within 50ms of each other, so in practice typing those words does not accidentally send <kbd>Enter</kbd>.
 
 ### Encoder
 
-I configured the rotary encoder using an [encoder map](https://docs.qmk.fm/features/encoders#encoder-map). The encoder controls volume on the macOS and Windows/Linux layers, and pressing the encoder button mutes audio. It adjusts RGB brightness on the Function and Navigation layers, and pressing the encoder button cycles RGB modes.
+I configured the rotary encoder using an [encoder map](https://docs.qmk.fm/features/encoders#encoder-map). The encoder controls volume on the macOS and Windows/Linux layers, and pressing the encoder button mutes audio. It adjusts RGB brightness on the Function and Navigation layers, and pressing the encoder button cycles RGB modes (or toggles underglow on the Rev1).
 
 ### Macros
 
@@ -128,20 +128,41 @@ I added a [macro](https://docs.qmk.fm/feature_macros) on <kbd>Fn</kbd>+<kbd>Home
 
 ### Mouse Keys
 
-I enabled [mouse keys](https://docs.qmk.fm/features/mouse_keys) and made the ESDF keys on layer 3 navigation keys. E and D are mouse wheel up and down, and S and F are the <kbd>Home</kbd> and <kbd>End</kbd> keys. This way, I can hold the left spacebar with my thumb and use E and D to scroll through a document, or S and F to jump to the beginning or end.
+I enabled [mouse keys](https://docs.qmk.fm/features/mouse_keys) and made the ESDF keys on layer 3 navigation keys. E and D are mouse wheel up and down, and S and F are additional <kbd>Home</kbd> and <kbd>End</kbd> keys. This way, I can hold the left spacebar with my thumb and use E and D to scroll through a document, or S and F to jump to the beginning or end.
 
 ### OS Detection
 
-I enabled [OS detection](https://docs.qmk.fm/features/os_detection) to automatically switch to the appropriate layer. During USB setup, the keyboard makes a best guess at the host OS based on OS-specific behavior. If the OS is neither macOS nor iOS, the keyboard automatically activates the Windows/Linux layer (layer 1); otherwise, it uses the macOS layer (layer 0).
+I enabled [OS detection](https://docs.qmk.fm/features/os_detection) to automatically switch to the appropriate layer. During USB setup, the keyboard makes a best guess at the host OS based on OS-specific behavior. If the OS is Windows or Linux, the keyboard automatically activates the Windows/Linux layer (layer 1); otherwise, it uses the macOS layer (layer 0).
 
 ### RGB
 
-Personally, I prefer underglow only. I think it gives the keyboard a cleaner look, especially with a translucent middle layer. I customized my firmware so that only the RGB underglow is on by default. I also customized the behavior of the `RM_TOGG` keycode to cycle through four RGB modes:
+Personally, I prefer underglow only. I think it gives the keyboard a cleaner look, especially with a translucent middle layer. I customized my firmware so that only the RGB underglow is on by default. On the Rev2 and Rev2.1, hold Fn and press the rotary encoder to cycle through four RGB modes:
 
 1. Underglow only
 2. Per-key RGB only
-3. All RGB off
-4. All RGB on
+3. All RGB on
+4. All RGB off
+
+On the Rev1, the same key combination toggles the RGB underglow.
+
+#### Rev2 RGB Underglow Hardware Modification
+
+Unfortunately, the FoldKB Rev2 does not have RGB underglow. I added an 8-LED WS2812 RGB strip to each half by soldering a wire from the "data out" pin of the last SK6812 MINI-E LED on the PCB to the "data in" pin of the strip. Since the SK6812 MINI-E is a WS2812-protocol-compatible LED, the new strip just extends the existing per-key RGB data chain. No additional pin or driver configuration was needed.
+
+![LED strip wired to the left half](images/left.webp)
+
+![LED strip wired to the right half](images/right.webp)
+
+To tell QMK about the new LEDs, I updated two settings in `keyboard.json`:
+
+- `rgb_matrix/layout` - added 8 new LED entries per half, positioned along the bottom edge of each half's layout, with `flags: 2` (underglow) instead of `flags: 4` (per-key) to distinguish them from the existing per-key LEDs.
+- `rgb_matrix/split_count` - updated from `[36, 37]` to `[44, 45]` to reflect the new total LED count per half (36 + 8 = 44 on the left half, 37 + 8 = 45 on the right half).
+
+QMK does not read `keyboard.json` from a keymap folder. If you have added the LED strips, copy it over the Rev2 `keyboard.json` in your QMK firmware folder before running `qmk compile`. Run this from the keymap folder:
+
+```bash
+cp keyboard.json ~/qmk_firmware/keyboards/keebio/foldkb/rev2/keyboard.json
+```
 
 ## Building Instructions
 
@@ -158,6 +179,8 @@ Compile the firmware like this:
 qmk compile -kb keebio/foldkb/rev2_1 -km fansforflorida
 ```
 
+Replace `rev2_1` with `rev2` for Rev2 boards or `rev1` for Rev1 boards.
+
 ## Flashing Instructions
 
 Flash the firmware like this:
@@ -165,5 +188,7 @@ Flash the firmware like this:
 ```bash
 qmk flash -kb keebio/foldkb/rev2_1 -km fansforflorida
 ```
+
+Replace `rev2_1` with `rev2` for Rev2 boards or `rev1` for Rev1 boards.
 
 You will need to flash both sides separately.
