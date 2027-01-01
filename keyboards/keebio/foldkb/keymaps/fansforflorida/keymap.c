@@ -1,0 +1,114 @@
+// Copyright 2023-2027 John Hall
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#include QMK_KEYBOARD_H
+
+// Shift-Command-Q: Log out of your macOS user account. You will be asked to confirm.
+#define LOGOUT LSG(KC_Q)
+
+// Shift-Command-Z: Reverse the undo command
+#define REDO LSG(KC_Z)
+
+// MO(3) if held, Space if tapped
+#define SPC_FN3 LT(3, KC_SPC)
+
+#ifdef RGB_MATRIX_ENABLE
+#    define RGB_FLG RM_FLGN
+#    define RGB_VDN RM_VALD
+#    define RGB_VUP RM_VALU
+#else
+#    define RGB_FLG UG_TOGG
+#    define RGB_VDN UG_VALD
+#    define RGB_VUP UG_VALU
+#endif
+
+enum custom_keycodes {
+    CD_HOME = SAFE_RANGE
+};
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case CD_HOME:
+            if (record->event.pressed) {
+                SEND_STRING("cd ~\n");
+            }
+            return false;
+
+        default:
+            return true;
+    }
+}
+
+enum layer_names {
+    _MAC,
+    _WIN,
+    _FN,
+    _NAV
+};
+
+const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
+    [_MAC] = LAYOUT(
+        KC_MUTE, KC_ESC,  KC_EQL,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,        KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_BSLS, KC_DEL,
+        KC_HOME,          KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,        KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC, KC_RBRC, KC_BSPC,
+        KC_END,           KC_LGUI, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,        KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,          KC_ENT,
+        KC_PGUP,          KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,        KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_UP,   MO(2),
+        KC_PGDN,          KC_LCTL, MO(2),   KC_LGUI, KC_LALT, SPC_FN3, SPC_FN3,     KC_SPC,  KC_SPC,           KC_RGUI, KC_LEFT, KC_DOWN, KC_RGHT
+    ),
+    [_WIN] = LAYOUT(
+        _______, _______, _______, _______, _______, _______, _______, _______,     _______, _______, _______, _______, _______, _______, _______, _______,
+        _______,          _______, _______, _______, _______, _______, _______,     _______, _______, _______, _______, _______, _______, _______, _______,
+        _______,          KC_LCTL, _______, _______, _______, _______, _______,     _______, _______, _______, _______, _______, _______,          _______,
+        _______,          _______, _______, _______, _______, _______, _______,     _______, _______, _______, _______, _______, _______, _______,
+        _______,          _______, _______, _______, _______, _______, _______,     _______, _______,          _______, _______, _______, _______
+    ),
+    [_FN] = LAYOUT(
+        RGB_FLG, KC_GRV,  _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,       KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  KC_INS,
+        CD_HOME,          _______, LOGOUT,  _______, _______, _______, _______,     _______, KC_7,    KC_8,    KC_9,    _______, _______, _______, _______,
+        _______,          KC_CAPS, _______, _______, _______, _______, _______,     _______, KC_4,    KC_5,    KC_6,    KC_COLN, KC_GRV,           _______,
+        _______,          _______, REDO,    _______, _______, _______, _______,     _______, KC_1,    KC_2,    KC_3,    KC_QUES, _______, _______,
+        _______,          _______, _______, TG(1),   _______, _______, _______,     KC_0,    KC_0,             KC_DOT,  _______, _______, _______
+    ),
+    [_NAV] = LAYOUT(
+        RGB_FLG, _______, _______, _______, _______, _______, _______, _______,     _______, _______, _______, _______, _______, _______, _______, _______,
+        _______,          _______, _______, _______, MS_WHLU, _______, _______,     _______, KC_HOME, KC_UP,   KC_END,  _______, _______, _______, _______,
+        _______,          _______, _______, KC_HOME, MS_WHLD, KC_END,  _______,     KC_PGUP, KC_LEFT, KC_DOWN, KC_RGHT, _______, KC_GRV,           _______,
+        _______,          _______, _______, _______, _______, _______, _______,     KC_PGDN, _______, KC_LBRC, KC_RBRC, KC_BSLS, _______, _______,
+        _______,          _______, _______, _______, _______, _______, _______,     KC_BSPC, KC_BSPC,          _______, _______, _______, _______
+    ),
+};
+
+#ifdef ENCODER_MAP_ENABLE
+const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
+    [_MAC] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
+    [_WIN] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
+    [_FN] = { ENCODER_CCW_CW(RGB_VDN, RGB_VUP) },
+    [_NAV] = { ENCODER_CCW_CW(RGB_VDN, RGB_VUP) },
+};
+#endif
+
+#ifdef COMBO_ENABLE
+const uint16_t PROGMEM combo_bspc[] = { KC_J, KC_K, COMBO_END };
+const uint16_t PROGMEM combo_del[] = { KC_D, KC_F, COMBO_END };
+const uint16_t PROGMEM combo_ent[] = { KC_K, KC_L, COMBO_END };
+const uint16_t PROGMEM combo_capsword[] = { KC_F, KC_J, COMBO_END };
+
+combo_t key_combos[] = {
+    COMBO(combo_bspc, KC_BSPC),
+    COMBO(combo_del, KC_DEL),
+    COMBO(combo_ent, KC_ENT),
+#ifdef CAPS_WORD_ENABLE
+    COMBO(combo_capsword, QK_CAPS_WORD_TOGGLE),
+#endif
+};
+#endif
+
+#ifdef OS_DETECTION_ENABLE
+bool process_detected_host_os_user(os_variant_t detected_os) {
+    if (detected_os == OS_WINDOWS || detected_os == OS_LINUX) {
+        layer_on(_WIN);
+    } else {
+        layer_off(_WIN);
+    }
+    return false;
+}
+#endif

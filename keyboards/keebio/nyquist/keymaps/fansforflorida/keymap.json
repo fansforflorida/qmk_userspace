@@ -1,0 +1,11 @@
+{
+    "config": {
+        "rgb_matrix": {
+            "default": {
+                "flags": 2
+            },
+            // LED_FLAG_UNDERGLOW, LED_FLAG_KEYLIGHT, LED_FLAG_ALL, LED_FLAG_NONE
+            "flag_steps": [2, 4, 255, 0]
+        }
+    }
+}
