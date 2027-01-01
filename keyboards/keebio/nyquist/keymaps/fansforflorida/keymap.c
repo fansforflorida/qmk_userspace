@@ -1,4 +1,4 @@
-// Copyright 2023-2026 John Hall
+// Copyright 2023-2027 John Hall
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include QMK_KEYBOARD_H
